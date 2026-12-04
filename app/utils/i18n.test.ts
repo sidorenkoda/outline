@@ -2,6 +2,7 @@ import i18n from "i18next";
 import de_DE from "../../shared/i18n/locales/de_DE/translation.json";
 import en_US from "../../shared/i18n/locales/en_US/translation.json";
 import pt_PT from "../../shared/i18n/locales/pt_PT/translation.json";
+import ru_RU from "../../shared/i18n/locales/ru_RU/translation.json";
 
 // i18n is already initialized globally via app/test/setup.ts — only add
 // test resources here, without re-initializing the singleton.
@@ -9,7 +10,8 @@ beforeAll(() => {
   i18n
     .addResources("en-US", "translation", en_US)
     .addResources("de-DE", "translation", de_DE)
-    .addResources("pt-PT", "translation", pt_PT);
+    .addResources("pt-PT", "translation", pt_PT)
+    .addResources("ru-RU", "translation", ru_RU);
 });
 
 describe("i18n env is unset", () => {
@@ -85,5 +87,30 @@ describe("i18n env is pt-PT", () => {
   it("translation if changed to de-DE", async () => {
     await i18n.changeLanguage("de-DE");
     expect(i18n.t("Saving")).toBe("Speichert");
+  });
+});
+
+describe("Russian translations", () => {
+  beforeEach(async () => {
+    await i18n.changeLanguage("ru-RU");
+  });
+
+  it("translates the navigation", () => {
+    expect(i18n.t("Home")).toBe("Главная");
+  });
+
+  it.each([
+    [0, "0 комментариев"],
+    [1, "1 комментарий"],
+    [2, "2 комментария"],
+    [5, "5 комментариев"],
+    [11, "11 комментариев"],
+    [21, "21 комментарий"],
+    [22, "22 комментария"],
+    [25, "25 комментариев"],
+    [101, "101 комментарий"],
+    [111, "111 комментариев"],
+  ])("uses the Russian plural form for %i comments", (count, expected) => {
+    expect(i18n.t("{{ count }} comment", { count })).toBe(expected);
   });
 });

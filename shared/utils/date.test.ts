@@ -1,4 +1,5 @@
 import {
+  dateLocale,
   dateToReadable,
   dateToRelativeReadable,
   hasTimeComponent,
@@ -83,6 +84,14 @@ describe("dateToReadable", () => {
     expect(normalize(dateToReadable("2020-02-03", "ja_JP"))).toBe(
       "2020年2月3日"
     );
+    expect(normalize(dateToReadable("2020-02-03", "ru_RU"))).toBe(
+      "3 февраля 2020 г."
+    );
+  });
+
+  it("provides Russian relative-date formatting", () => {
+    expect(dateLocale("ru_RU")?.formatDistance("xDays", 2)).toBe("2 дня");
+    expect(dateLocale("ru_RU")?.formatDistance("xDays", 5)).toBe("5 дней");
   });
 
   it("uses the clock convention of the locale", () => {

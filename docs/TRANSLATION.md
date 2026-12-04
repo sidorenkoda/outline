@@ -32,3 +32,7 @@ If you are interested in becoming a proof reader, please contact one of the proj
 ## Release
 
 Updated translations are automatically PR'd against the codebase by a bot and will be merged regularly so that new translations appear in the next release of Outline.
+
+## Russian locale attribution
+
+The Russian catalog is adapted from [flameshikari/outline-ru](https://github.com/flameshikari/outline-ru/tree/2665bd68b29f86cb6e148cf642a5a1ba32f7cb33), revision `2665bd68b29f86cb6e148cf642a5a1ba32f7cb33`, matching Outline 1.11.0. Its MIT license and copyright notice are preserved alongside the catalog in `shared/i18n/locales/ru_RU/LICENSE`. That project builds on Outline's historical Russian translation. The catalog uses the three Russian plural forms required by the existing i18next JSON v3 configuration.
